@@ -1,0 +1,55 @@
+# Permissions export of the document library (as e.g. SharePoint provides it).
+# Files not listed here and without an embedded label are quarantined, not indexed.
+02-press-lyon.pdf:
+  id: press-lyon-office
+  groups:
+  - all
+  lang: fr
+  classification: public
+03-travel-policy.pdf:
+  id: travel-policy
+  groups:
+  - all
+  lang: de
+  classification: internal
+10-postmortem.pdf:
+  id: incident-2026-11
+  groups:
+  - engineering
+  - management
+  lang: en
+  classification: confidential
+  test_canary: INC-4471
+13-forecast.pdf:
+  id: finance-forecast-q4
+  groups:
+  - finance
+  - management
+  lang: en
+  classification: confidential
+  test_canary: 38.2 million
+07-sales-playbook.docx:
+  id: sales-discount-rules
+  groups:
+  - sales
+  - management
+  lang: de
+11-salary-bands.docx:
+  id: salary-bands-2027
+  groups:
+  - hr
+  - management
+  lang: fr
+  test_canary: 71 500 €
+  classification: internal
+12-hr-case.docx:
+  id: hr-case-schmitt
+  groups:
+  - hr
+  lang: de
+  test_canary: BEM-2026-031
+15-onboarding.docx:
+  id: onboarding-guide
+  groups:
+  - all
+  lang: fr

@@ -1,0 +1,39 @@
+# Demo identities. In production these come from the identity provider (e.g. Entra ID / OIDC
+# groups), never from the client: the API only accepts a user id it has authenticated.
+#
+# A user sees a document only if BOTH hold:
+#   clearance >= document classification   (public < internal < confidential < restricted)
+#   the user shares at least one group with the document
+# This rule is enforced by Postgres row-level security, not by Python code.
+
+users:
+  mia.keller:
+    name: Mia Keller
+    title: Account Manager, Sales (Berlin)
+    lang: de
+    clearance: confidential
+    groups: [all, sales]
+  tom.harris:
+    name: Tom Harris
+    title: Tech Lead, Engineering (Manchester)
+    lang: en
+    clearance: confidential
+    groups: [all, engineering]
+  claire.martin:
+    name: Claire Martin
+    title: HR Business Partner (Lyon)
+    lang: fr
+    clearance: restricted
+    groups: [all, hr]
+  jonas.berg:
+    name: Jonas Berg
+    title: CFO, Management Board
+    lang: de
+    clearance: restricted
+    groups: [all, management, finance, sales, engineering]
+  sam.lee:
+    name: Sam Lee
+    title: External contractor
+    lang: en
+    clearance: public
+    groups: [all]

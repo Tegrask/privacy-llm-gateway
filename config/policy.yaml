@@ -1,0 +1,74 @@
+# Privacy policy: what the gateway does with each detected entity type.
+#
+# Actions
+#   pseudonymize  replace with a placeholder (<PERSON_1>) before the LLM call,
+#                 restore the original value in the answer for the user
+#   redact        replace with a fixed marker ([REDACTED:SECRET]), never restored
+#   block         reject the whole request; nothing is sent to the LLM
+#   allow         leave as is (documented reason required)
+#
+# Sensitivity (used for audit logging and reporting)
+#   personal      personal data (GDPR Art. 4)
+#   special       special categories of personal data (GDPR Art. 9)
+#   confidential  business secrets (German GeschGehG, NDAs)
+#   secret        credentials
+
+languages: [de, en, fr]
+default_min_score: 0.5
+
+# Greetings and sign-offs that spaCy's medium models tag as PERSON ("Viele Grüße, Anna").
+# Single-token PERSON findings that are stop words are dropped as well (see privacy_filter.py).
+# Prompts usually start with an imperative, and spaCy tags it as PER ("Schreib eine Mail an ...",
+# "Rédige une réponse ..."), found in the first live run.
+not_a_person: [Grüße, Gruß, Hallo, Hi, Hey, Moin, Servus, Thanks, Cheers, Regards, Best,
+               Bonjour, Salut, Merci, Cordialement, Bisous,
+               Schreib, Schreibe, Fasse, Formuliere, Erstelle, Übersetze, Beantworte, Prüfe,
+               Write, Draft, Summarise, Summarize, Translate, Rewrite, Reply,
+               Rédige, Écris, Ecris, Résume, Resume, Traduis, Reformule, Réponds]
+
+# Our own company and product names are never sensitive. spaCy tagged "Lumora" as PERSON in
+# the documents, so the LLM read "<PERSON_2> Group" (found by the Langfuse audit).
+allow_list: [Lumora, Lumora Group, Lumora Route, Lumora Grid, Lumora Bill, Lumora Assistant]
+
+entities:
+  # --- Personal data (GDPR Art. 4) ---------------------------------------------
+  PERSON:          {action: pseudonymize, sensitivity: personal, min_score: 0.6}
+  EMAIL_ADDRESS:   {action: pseudonymize, sensitivity: personal}
+  # Presidio scores valid phone numbers 0.4 unless an English context word is nearby
+  # ("Ruf mich an: +49 30 1234567" -> 0.4), so the default 0.5 would miss them.
+  PHONE_NUMBER:    {action: pseudonymize, sensitivity: personal, min_score: 0.4}
+  ADDRESS:         {action: pseudonymize, sensitivity: personal}
+  DATE_OF_BIRTH:   {action: pseudonymize, sensitivity: personal}
+  IBAN_CODE:       {action: pseudonymize, sensitivity: personal}
+  DE_TAX_ID:       {action: pseudonymize, sensitivity: personal}
+  FR_NIR:          {action: pseudonymize, sensitivity: personal}
+  UK_NINO:         {action: pseudonymize, sensitivity: personal}
+
+  # Card numbers must never reach a third-party model (PCI DSS scope).
+  CREDIT_CARD:     {action: block, sensitivity: personal}
+
+  # --- Special categories (GDPR Art. 9) ----------------------------------------
+  MEDICAL_CONDITION: {action: pseudonymize, sensitivity: special}
+
+  # --- Confidential business information --------------------------------------
+  CUSTOMER:          {action: pseudonymize, sensitivity: confidential}
+  PROJECT_CODENAME:  {action: pseudonymize, sensitivity: confidential}
+
+  # --- Credentials ---------------------------------------------------------------
+  SECRET:          {action: redact, sensitivity: secret}
+
+  # --- Allowed on purpose ----------------------------------------------------------
+  # Cities and countries alone are not personal data and are often needed for the answer
+  # ("May I work from Lisbon?"). Full postal addresses are caught by ADDRESS instead.
+  LOCATION:        {action: allow, sensitivity: personal}
+  # Organisation NER is noisy and would mask our own company and public institutions.
+  # Confidential customer names are covered by the CUSTOMER deny list.
+  ORGANIZATION:    {action: allow, sensitivity: confidential}
+
+# --- Documents (RAG) -------------------------------------------------------------
+# Who may READ a document is decided by row-level security in Postgres (config/users.yaml).
+# This setting decides what may LEAVE the company: chunks above this classification are never
+# sent to the external LLM, even for users who are allowed to read them. They are still listed
+# as sources, so the user knows where to look. (A local model for them is a later milestone.)
+documents:
+  external_llm_max_classification: confidential

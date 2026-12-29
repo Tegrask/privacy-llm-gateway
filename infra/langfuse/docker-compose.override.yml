@@ -1,0 +1,13 @@
+# Local hardening on top of the unmodified upstream docker-compose.yml (Langfuse v4.106.0).
+# - Every port is bound to 127.0.0.1 only (upstream exposes 3000 and 9090 on all interfaces).
+# - The optional Langfuse AI gateway is not used by this project and is disabled via a profile.
+services:
+  langfuse-web:
+    ports: !override
+      - 127.0.0.1:3000:3000
+  minio:
+    ports: !override
+      - 127.0.0.1:9090:9000
+      - 127.0.0.1:9091:9001
+  langfuse-ai-gateway:
+    profiles: ["ai-gateway"]

@@ -1,0 +1,24 @@
+# Confidential terms of the fictional Lumora Group.
+# Matched case-insensitively as whole words in every language.
+# In a real deployment this list would come from the CRM / project portfolio system.
+
+CUSTOMER:
+  - Brightwater Logistics
+  - Helvion AG
+  - Maison Carrel
+  - Nordvik Energy
+  - Ostara Pharma
+  - Valcourt & Fils
+
+PROJECT_CODENAME:
+  - Project Nightjar
+  - Projekt Nightjar
+  - Projet Nightjar
+  - Nightjar
+  - Aurora Ledger
+  # "Bluefin" alone is also a fish ("bluefin tuna"): 3 false positives in the baseline eval.
+  # Ambiguous codenames are only matched with their project prefix.
+  - Project Bluefin
+  - Projekt Bluefin
+  - Projet Bluefin
+  - Kestrel 2

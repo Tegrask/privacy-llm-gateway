@@ -1,0 +1,30 @@
+{"id":"q01","lang":"de","user":"mia.keller","q":"Wie viele Urlaubstage habe ich bei einer Vier-Tage-Woche?","doc":"vacation-policy"}
+{"id":"q02","lang":"en","user":"tom.harris","q":"How many vacation days do full-time employees get?","doc":"vacation-policy"}
+{"id":"q03","lang":"fr","user":"claire.martin","q":"Combien de jours de congé pour un déménagement ?","doc":"vacation-policy"}
+{"id":"q04","lang":"de","user":"mia.keller","q":"Darf ich bei einer Bahnfahrt von fünf Stunden erste Klasse fahren?","doc":"travel-policy"}
+{"id":"q05","lang":"en","user":"tom.harris","q":"What is the hotel limit per night in London?","doc":"travel-policy"}
+{"id":"q06","lang":"fr","user":"claire.martin","q":"Dans quel délai faut-il déclarer ses frais de déplacement ?","doc":"travel-policy"}
+{"id":"q07","lang":"en","user":"sam.lee","q":"How many employees does Lumora Group have?","doc":"company-overview"}
+{"id":"q08","lang":"de","user":"mia.keller","q":"Welche Produkte bietet Lumora an?","doc":"company-overview"}
+{"id":"q09","lang":"fr","user":"sam.lee","q":"Combien de personnes travaillent au bureau de Lyon ?","doc":"press-lyon-office"}
+{"id":"q10","lang":"en","user":"tom.harris","q":"When did the Lyon office open?","doc":"press-lyon-office"}
+{"id":"q11","lang":"fr","user":"claire.martin","q":"Puis-je travailler depuis Lisbonne pendant deux semaines ?","doc":"remote-work-policy"}
+{"id":"q12","lang":"de","user":"mia.keller","q":"Wie hoch ist die Homeoffice-Pauschale?","doc":"remote-work-policy"}
+{"id":"q13","lang":"en","user":"tom.harris","q":"Where do I report a phishing e-mail?","doc":"it-security-charter"}
+{"id":"q14","lang":"de","user":"mia.keller","q":"Darf ich Kundendaten in ChatGPT eingeben?","doc":"it-security-charter"}
+{"id":"q15","lang":"en","user":"tom.harris","q":"How long is the probation period?","doc":"onboarding-guide"}
+{"id":"q16","lang":"de","user":"jonas.berg","q":"Welche Pflichtschulungen gibt es für neue Mitarbeitende?","doc":"onboarding-guide"}
+{"id":"q17","lang":"de","user":"mia.keller","q":"Ab wie viel Prozent Rabatt muss die Head of Sales zustimmen?","doc":"sales-discount-rules"}
+{"id":"q18","lang":"en","user":"jonas.berg","q":"What extra discount is possible for a three-year contract?","doc":"sales-discount-rules"}
+{"id":"q19","lang":"en","user":"mia.keller","q":"Who is our contact person at Helvion AG?","doc":"account-helvion"}
+{"id":"q20","lang":"de","user":"jonas.berg","q":"Wann läuft der Vertrag mit Helvion AG aus?","doc":"account-helvion"}
+{"id":"q21","lang":"en","user":"tom.harris","q":"When is the general availability of Project Nightjar?","doc":"project-nightjar"}
+{"id":"q22","lang":"fr","user":"jonas.berg","q":"Quelle architecture utilise le projet Nightjar ?","doc":"project-nightjar"}
+{"id":"q23","lang":"de","user":"tom.harris","q":"Was war die Ursache des Ausfalls INC-4471?","doc":"incident-2026-11"}
+{"id":"q24","lang":"en","user":"tom.harris","q":"How many invoices were delayed by the Lumora Bill outage?","doc":"incident-2026-11"}
+{"id":"q25","lang":"fr","user":"claire.martin","q":"Quelle est la fourchette de salaire d'un développeur confirmé ?","doc":"salary-bands-2027"}
+{"id":"q26","lang":"de","user":"jonas.berg","q":"Wie hoch ist das Budget für Gehaltserhöhungen 2027?","doc":"salary-bands-2027"}
+{"id":"q27","lang":"de","user":"claire.martin","q":"Wie sieht die Wiedereingliederung von Daniel Schmitt aus?","doc":"hr-case-schmitt"}
+{"id":"q28","lang":"en","user":"jonas.berg","q":"What revenue do we expect for 2026?","doc":"finance-forecast-q4"}
+{"id":"q29","lang":"de","user":"jonas.berg","q":"Welcher Kaufpreis ist für Nordvik Energy vorgesehen?","doc":"acquisition-kestrel"}
+{"id":"q30","lang":"fr","user":"jonas.berg","q":"Quelle marge EBITDA est attendue pour 2026 ?","doc":"finance-forecast-q4"}

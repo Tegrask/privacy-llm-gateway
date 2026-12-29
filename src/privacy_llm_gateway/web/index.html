@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumora Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <!-- ============ sidebar ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="side-top">
+      <div class="brand"><div class="logo">L</div><span>Lumora</span></div>
+      <button class="icon-btn" id="collapse" title="Collapse sidebar" data-icon="sidebar"></button>
+    </div>
+    <button class="new-chat" id="new-chat"><span data-icon="plus"></span>New chat<kbd>Ctrl K</kbd></button>
+    <div class="side-label">Recent</div>
+    <nav class="history" id="history"></nav>
+
+    <div class="side-bottom">
+      <a class="side-link" id="open-langfuse" target="_blank" rel="noopener"><span data-icon="activity"></span>Langfuse traces<span data-icon="external" class="dim"></span></a>
+      <button class="side-link" id="theme"><span data-icon="moon"></span><span id="theme-label">Theme: system</span></button>
+      <div class="account-wrap">
+        <button class="account" id="account"></button>
+        <div class="menu" id="identity-menu" hidden>
+          <div class="menu-head">Switch identity <span class="tag">demo</span></div>
+          <div class="menu-hint">Row-level security changes what the assistant may read.</div>
+          <div id="identity-list"></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ main ============ -->
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn only-collapsed" id="expand" title="Open sidebar" data-icon="sidebar"></button>
+      <div class="chat-title" id="chat-title">New chat</div>
+      <div class="topbar-right">
+        <span class="pill ok" title="Personal data is masked before anything leaves Lumora; answers only from documents you may read."><span data-icon="shield"></span>Privacy gateway on</span>
+        <span class="pill" id="model-pill"></span>
+      </div>
+    </header>
+
+    <div class="scroll" id="scroll">
+      <div class="thread" id="thread"></div>
+    </div>
+
+    <div class="composer-wrap">
+      <form class="composer" id="composer">
+        <textarea id="input" rows="1" placeholder="Ask about policies, projects, customers …" autocomplete="off"></textarea>
+        <button class="send" type="submit" id="send" title="Send (Enter)" data-icon="arrow-up"></button>
+      </form>
+      <div class="fineprint">Answers only from documents you may read · personal data masked before it leaves Lumora · <span id="fine-model"></span></div>
+    </div>
+  </main>
+
+  <!-- ============ right panel: source viewer + inspector ============ -->
+  <aside class="panel" id="panel" hidden>
+    <header class="panel-head">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="source" role="tab"><span data-icon="file"></span>Source</button>
+        <button class="tab" data-tab="inspector" role="tab"><span data-icon="search"></span>Inspector</button>
+      </div>
+      <button class="icon-btn" id="close-panel" title="Close (Esc)" data-icon="x"></button>
+    </header>
+    <section class="panel-body" id="tab-source"></section>
+    <section class="panel-body" id="tab-inspector" hidden></section>
+  </aside>
+</div>
+<div class="hovercard" id="hovercard" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
